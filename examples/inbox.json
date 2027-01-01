@@ -1,0 +1,181 @@
+{
+  "date": "20270101",
+  "mode": "short",
+  "topic": "分类指标",
+  "hook": "B",
+  "titles": {
+    "A": "准确率高达95%，能拦住几条垃圾消息？",
+    "B": "准确率95%，却一条垃圾消息也没拦住"
+  },
+  "summary": "教学模拟，非产品实测。100 条消息中有 95 条正常。全部放行能获得 95% 的准确率，但垃圾消息一条也拦不住。",
+  "question": "你会更担心错拦正常消息，还是漏掉垃圾消息？",
+  "shots": [
+    {
+      "role": "hook",
+      "say": "九成五，却一条都没拦住。",
+      "caption": "准确率95% 却一条也没拦住",
+      "head": "95% 也会漏光？",
+      "visual": "用大字展示准确率，字幕给出一条也没拦住的结果",
+      "number": "95%",
+      "label": "准确率",
+      "detail_text": "95 条正常    +    5 条垃圾消息"
+    },
+    {
+      "role": "evidence",
+      "say": "来看一个模拟的收件箱，刚好一百条消息。",
+      "caption": "模拟收件箱 100 条消息",
+      "head": "看这 100 条消息",
+      "visual": "呈现一百个格子",
+      "number": "100",
+      "label": "消息总数",
+      "grid": {
+        "highlight": 5,
+        "legend": "95 条正常    /    5 条垃圾消息"
+      }
+    },
+    {
+      "role": "evidence",
+      "say": "九十五条正常，剩下五条是垃圾消息。",
+      "caption": "95 条正常 5 条垃圾消息",
+      "head": "只看红色的五格",
+      "visual": "红色五格代表垃圾消息",
+      "number": "5 / 100",
+      "label": "真正的垃圾消息",
+      "grid": {
+        "highlight": 5,
+        "legend": "95 条正常    /    5 条垃圾消息"
+      }
+    },
+    {
+      "role": "explain",
+      "say": "假设过滤器只有一个动作，所有消息都放行。",
+      "caption": "过滤器把所有消息都放行",
+      "head": "全部放行",
+      "visual": "放行所有消息",
+      "number": "100",
+      "label": "条消息进入收件箱",
+      "grid": {
+        "highlight": 5,
+        "legend": "95 条正常    /    5 条垃圾消息"
+      }
+    },
+    {
+      "role": "explain",
+      "say": "那九十五条正常消息，全都判对了。",
+      "caption": "95 条正常消息全判对",
+      "head": "正常消息都判对",
+      "visual": "只数正常消息",
+      "number": "95",
+      "label": "判断正确的条数",
+      "grid": {
+        "highlight": 5,
+        "legend": "95 条正常    /    5 条垃圾消息"
+      }
+    },
+    {
+      "role": "explain",
+      "say": "把判对的条数除以全部消息数，就是准确率。",
+      "caption": "准确率等于判对数除以总数",
+      "head": "分母是全部消息",
+      "visual": "展示准确率的分母",
+      "number": "95 / 100",
+      "label": "准确率 95%",
+      "grid": {
+        "highlight": 5,
+        "legend": "95 条正常    /    5 条垃圾消息"
+      }
+    },
+    {
+      "role": "limit",
+      "say": "可你真正关心的，是那五条垃圾消息。",
+      "caption": "真正要拦的是那 5 条",
+      "head": "换个问题",
+      "visual": "标记需要识别的五条",
+      "number": "5",
+      "label": "条需要拦截",
+      "grid": {
+        "highlight": 5,
+        "legend": "95 条正常    /    5 条垃圾消息"
+      }
+    },
+    {
+      "role": "explain",
+      "say": "把成功拦截的垃圾消息数除以实际垃圾消息数，就是召回率。",
+      "caption": "召回率等于拦对的条数除以实际垃圾消息数",
+      "head": "这次分母是五",
+      "visual": "放大 0 / 5，单独强调召回率的分母",
+      "number": "0 / 5",
+      "label": "召回率 0%",
+      "detail_text": "95 条正常    +    5 条垃圾消息"
+    },
+    {
+      "role": "explain",
+      "say": "五条都漏了，所以这里的召回率是零。",
+      "caption": "5 条全漏 召回率为 0%",
+      "head": "没有拦住任何一条",
+      "visual": "突出 0% 与首屏的 95% 呼应",
+      "number": "0%",
+      "label": "垃圾消息召回率",
+      "detail_text": "准确率 95%    /    召回率 0%"
+    },
+    {
+      "role": "close",
+      "say": "下次看到高分，你会先追问它漏掉了什么吗？",
+      "caption": "看到高分 先问它漏掉了什么",
+      "head": "它漏掉了什么？",
+      "visual": "定格问题和零分",
+      "number": "0 / 5",
+      "label": "成功拦截",
+      "detail_text": "95 条正常    +    5 条垃圾消息"
+    }
+  ],
+  "facts": [
+    {
+      "label": "模拟假设，95 条正常，5 条垃圾消息，全部放行。按下方定义手算 0/5。",
+      "quote": "五条都漏了，所以这里的召回率是零。",
+      "source": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "status": "pass"
+    }
+  ],
+  "terms": [
+    {
+      "label": "准确率",
+      "quote": "把判对的条数除以全部消息数，就是准确率。",
+      "source": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "status": "pass"
+    },
+    {
+      "label": "召回率（以垃圾消息为正类）",
+      "quote": "把成功拦截的垃圾消息数除以实际垃圾消息数，就是召回率。",
+      "source": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "status": "pass"
+    }
+  ],
+  "checked_shots": [
+    "九成五，却一条都没拦住。",
+    "来看一个模拟的收件箱，刚好一百条消息。",
+    "九十五条正常，剩下五条是垃圾消息。",
+    "假设过滤器只有一个动作，所有消息都放行。",
+    "那九十五条正常消息，全都判对了。",
+    "把判对的条数除以全部消息数，就是准确率。",
+    "可你真正关心的，是那五条垃圾消息。",
+    "把成功拦截的垃圾消息数除以实际垃圾消息数，就是召回率。",
+    "五条都漏了，所以这里的召回率是零。",
+    "下次看到高分，你会先追问它漏掉了什么吗？"
+  ],
+  "reviewed": true,
+  "simulation": true,
+  "openings": {
+    "A": {
+      "head": "能拦住几条？",
+      "say": "九成五，能拦住几条？",
+      "visual": "首帧放大准确率 95%，五个红格表示垃圾消息，先不揭晓答案"
+    },
+    "B": {
+      "head": "95% 也会漏光？",
+      "say": "九成五，却一条都没拦住。",
+      "visual": "用大字展示准确率，字幕给出一条也没拦住的结果"
+    },
+    "reason": "本期测试先给结果。把九成五和零拦截放在首屏，接着用百格图解释差异。"
+  }
+}

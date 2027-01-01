@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 看点 2"
+  short_description: "用筛选好的简报制作单题竖屏短片、核对事实并比较两种开场"
+  default_prompt: "用 $ai-kandian2 把我筛好的资讯做成一条中文竖屏短片，附核查记录、标题和说明。"
