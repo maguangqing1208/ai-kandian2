@@ -1,0 +1,17 @@
+# Keep user briefs, cuts, review sheets and credentials local.
+runs/
+output/
+outputs/
+20[0-9][0-9][0-9][0-9][0-9][0-9]*/
+*.docx
+*.mp4
+*.wav
+*.srt
+*.mp3
+*.csv
+*.pdf
+*.env
+.env.*
+__pycache__/
+.venv/
+.DS_Store
